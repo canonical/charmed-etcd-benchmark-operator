@@ -13,6 +13,14 @@ Use links instead.
 This is a machine charm for the [etcd benchmarking tool](https://github.com/etcd-io/etcd/tree/main/tools/benchmark).
 It is meant to be deployed alongside charmed-etcd, in order to carry out performance benchmarking of the charmed etcd cluster.
 
+> [!WARNING]
+> **Never run this charm against a production or live etcd cluster with existing data.**
+> When a benchmark run ends — whether after successful completion or even if the benchmark
+> tool exits with an error — the charm automatically runs `etcdctl del "" --from-key` on
+> the related etcd cluster. This deletes **every key in the entire keyspace**, including any
+> pre-existing data, not only the keys written by the benchmark. 
+> Only use this charm against a disposable, dedicated test cluster.
+
 ## Usage and local testing
 
 1. (Optional) If you wish to pack from source and test, navigate to the root of this project and pack the charm.
